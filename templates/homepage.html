@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ clan }} – Clan Hub</title>
+    
+    <style>
+        body {
+            background: #1b1d21;
+            color: #e2e2e2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* NAVBAR - matches leaderboard exactly */
+        .navbar {
+            width: 100%;
+            background: #262a30;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .navbar a {
+            color: #ffcc66;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #ffd98f;
+        }
+
+        /* SEARCH - matches leaderboard */
+        .nav-search {
+            margin-left: auto;
+        }
+
+        .nav-search input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .hero h1 {
+            color: #ffcc66;
+            font-size: 2.3rem;
+            margin: 0 0 10px 0;
+        }
+
+        .hero .subtitle {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* CONTAINER - matches leaderboard */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #262a30;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.45);
+        }
+
+        /* MEMBER COLUMNS - 4 per column, then new column */
+        .members-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .member-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 0 0 calc(25% - 15px);
+            min-width: 250px;
+        }
+
+        /* MEMBER CARDS - matches leaderboard row style */
+        .member-card {
+            background: #31363f;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.2s;
+        }
+
+        .member-card:hover {
+            background: #3a404c;
+        }
+
+        /* AVATAR - matches leaderboard */
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #ffcc66;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin-right: 0;
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* USERNAME - matches leaderboard */
+        .username {
+            font-size: 1.1rem;
+            color: #87cefa;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .profile-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* PROFILE LINKS - styled to match leaderboard aesthetic */
+        .profile-link {
+            font-size: 0.8rem;
+            color: #ffcc66;
+            text-decoration: none;
+            padding: 3px 8px;
+            background: #22262c;
+            border-radius: 4px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .profile-link:hover {
+            background: #2a2f38;
+            color: #ffd98f;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .member-column {
+                flex: 0 0 calc(33.333% - 14px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .member-column {
+                flex: 0 0 calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .member-column {
+                flex: 0 0 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/leaderboard/{{ clan }}">Leaderboard</a>
+    
+    <div class="nav-search">
+        <input id="searchBox" type="text" placeholder="Search member...">
+    </div>
+</div>
+
+<!-- HERO TITLE -->
+<div class="hero">
+    <h1>{{ clan }} Clan Hub</h1>
+    <p class="subtitle">Where skill, logic, and grit define legends.</p>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+    <div class="members-grid" id="memberList">
+        <!-- Members will be organized into columns by JavaScript -->
+    </div>
+</div>
+
+<script>
+// Organize members into columns of 4
+const members = [
+    {% for m in members %}
+    {
+        username: "{{ m.username }}",
+        avatar: "{{ m.avatar }}",
+        github: {% if m.github %}"{{ m.github }}"{% else %}null{% endif %},
+        searchName: "{{ m.username | lower }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+const MEMBERS_PER_COLUMN = 4;
+const memberList = document.getElementById("memberList");
+
+function renderMembers(membersToShow) {
+    memberList.innerHTML = '';
+    
+    // Calculate number of columns needed
+    const numColumns = Math.ceil(membersToShow.length / MEMBERS_PER_COLUMN);
+    
+    // Create columns
+    for (let col = 0; col < numColumns; col++) {
+        const column = document.createElement('div');
+        column.className = 'member-column';
+        
+        // Add up to 4 members to this column
+        const startIdx = col * MEMBERS_PER_COLUMN;
+        const endIdx = Math.min(startIdx + MEMBERS_PER_COLUMN, membersToShow.length);
+        
+        for (let i = startIdx; i < endIdx; i++) {
+            const m = membersToShow[i];
+            
+            const card = document.createElement('div');
+            card.className = 'member-card';
+            card.dataset.name = m.searchName;
+            
+            card.innerHTML = `
+                <img class="avatar" src="${m.avatar}" alt="${m.username} avatar">
+                <div class="member-info">
+                    <div class="username">${m.username}</div>
+                    <div class="profile-links">
+                        <a class="profile-link" href="https://www.codewars.com/users/${m.username}" target="_blank" rel="noopener noreferrer">
+                            Codewars
+                        </a>
+                        ${m.github ? `
+                        <a class="profile-link" href="${m.github}" target="_blank" rel="noopener noreferrer">
+                            GitHub
+                        </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            column.appendChild(card);
+        }
+        
+        memberList.appendChild(column);
+    }
+}
+
+// Initial render
+renderMembers(members);
+
+// Search functionality
+document.getElementById("searchBox").addEventListener("keyup", function () {
+    const term = this.value.toLowerCase();
+    const filtered = members.filter(m => m.searchName.includes(term));
+    renderMembers(filtered);
+});
+</script>
+
+</body>
+</html>

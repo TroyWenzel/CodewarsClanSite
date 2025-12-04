@@ -1,0 +1,130 @@
+body {
+    background: #1b1d21;
+    color: #e2e2e2;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    background: #262a30;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.navbar a {
+    color: #ffcc66;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #ffd98f;
+}
+
+/* SEARCH */
+.nav-search {
+    margin-left: auto;
+}
+
+.nav-search input {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #262a30;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.45);
+}
+
+h1 {
+    text-align: center;
+    color: #ffcc66;
+    margin-bottom: 20px;
+    font-size: 2.3rem;
+}
+
+/* Leaderboard rows */
+.row {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    padding: 12px;
+    background: #31363f;
+    border-radius: 10px;
+}
+
+.rank {
+    font-size: 1.5rem;
+    width: 60px;
+}
+
+.gold { 
+    color: #ffd700; 
+}
+
+.silver { 
+    color: #c0c0c0; 
+}
+
+.bronze { 
+    color: #cd7f32; 
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #ffcc66;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.username {
+    font-weight: bold;
+    color: #87cefa;
+    font-size: 1.2rem;
+    margin-right: 10px;
+}
+
+.honor {
+    margin-left: auto;
+    font-size: 1.1rem;
+    color: #ffcc66;
+}
+
+/* Animated honor bar */
+.bar-container {
+    background: #22262c;
+    height: 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ffcc66, #ffb347);
+    width: 0%;
+    transition: width 1.2s ease-out;
+    border-radius: 10px;
+}
+
+/* Chart styling */
+#honorChart {
+    margin-top: 40px;
+}
